@@ -12,11 +12,10 @@ class DempsterShafer:
                     self.mase[fs] = self.mase[fs] + valoare
                 else:
                     self.mase[fs] = 0.0 + valoare
-
-        self.validare_mase()
-
+            self.validare_mase()
 
     def genereaza_submultimi(self):
+        pass
 
     def validare_mase(self):
         for ipoteza, valoare in self.mase.items():
@@ -40,14 +39,29 @@ class DempsterShafer:
 
         return True
 
-
     def combina(self):
+        pass
 
     def combina_multiple(self):
+        pass
 
-    #
-    def bel(self):
+    # functia de credinta
+    # bel(A) = suma maselor submultimilor B din A
+    def bel(self, ipoteza):
+        A = frozenset(ipoteza)
+        suma = 0
 
+        for B, valoare in self.mase.items():
+            if len(B) > 0 and B.issubset(A):
+                suma = suma + valoare
 
-    def pl(self):
+        return suma
 
+    # functia de plauzibilitate
+    # pl(A) = 1 - bel(A negat)
+    def pl(self, ipoteza):
+        A = frozenset(ipoteza)
+        A_negat = self.theta - A
+        suma = 1.0 - self.bel(A_negat)
+
+        return suma
